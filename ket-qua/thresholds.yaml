@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_0N.csv.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: sequence_02 và 04 chỉ có 1-2 frame nhiễu lẻ (4.0-4.5 px), đặt 3 để tách chuỗi lỗi liên tiếp
+moving_px: 5.5          # lý do: các sequence sạch có chênh lệch moving-static tối đa 4.5 px (seq02 cam03), seq03 cam05 lệch 4.1-13.8 px
+moving_speed_ms: 1.5    # lý do: 25/41 track xe đỗ có speed_ms <= 0.75 m/s, 16/41 xe chạy >= 6.77 m/s trong track_health_01..04
+size_cv: 0.05           # lý do: 38/41 track có size_cv = 0.0, 2 track ~0.021; ngưỡng 0.05 (2*size_cv=10%) tách riêng track 3 seq01 (0.1111)
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg = 0.0 deg, chỉ track 2 seq03 nhảy 180.0 deg
+v_max_car_ms: 50        # lý do: xe chạy hợp lệ tối đa 14.1 m/s (seq01), tách riêng track 4 và 6 seq03 nhảy 84.4-84.5 m/s (ID swap)
+no_support_frames: 3    # lý do: xe thật luôn >= 15 điểm LiDAR/frame, tách track 90 seq04 có 0 điểm trong 8 frame liên tiếp (4..11)
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]

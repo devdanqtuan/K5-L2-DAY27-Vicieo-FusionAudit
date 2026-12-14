@@ -1,0 +1,13 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,khong,khong,1,0,LBL,Hold,Cam bien cam01 sach; nhung qua goc nhin cam01 da xac nhan track 3 bi size_drift +25% tu frame 10-19 -> can sua nhan track 3 truoc khi Release
+sequence_01,cam03,8,khong,1,0,SNS,Rework,Hieu chinh lai ngoai tham so cam03 tu frame 8 de do lech <= 0.5 deg (hien tai 1.10 deg: xe do 18.7 px va xe chay 20.5 px)
+sequence_01,cam05,khong,khong,0,0,,Release,
+sequence_02,cam01,khong,khong,0,0,,Release,
+sequence_02,cam03,khong,khong,0,0,,Release,
+sequence_02,cam05,khong,khong,0,0,,Release,
+sequence_03,cam01,khong,khong,3,0,LBL,Hold,Cam bien cam01 sach; nhung da xac nhan tren anh 3 loi nhan: yaw_flip track 2 (f6-9) va ID swap track 4-6 (f11-12) -> sua nhan roi Release
+sequence_03,cam03,khong,khong,0,0,LBL,Hold,Cho dong bo va sua xong nhan track 2 va track 4-6 cua sequence_03 truoc khi Release lo
+sequence_03,cam05,khong,co,1,0,PRC,Rework,Dong bo lai timestamp cam05 doan frame 0-9 (xe do 1.9 px va xe chay 12.5 px; moving-static 9.7 px) va kiem lai
+sequence_04,cam01,khong,khong,2,0,LBL,Hold,Cam bien sach; nhung qua anh cam01 da xac nhan track 5 (l=9.50 m) va box ma track 90 (mat duong trong f4-11) -> sua nhan roi Release
+sequence_04,cam03,khong,khong,0,0,LBL,Hold,Cho sua xong nhan track 5 va xoa box ma track 90 trong sequence_04 roi Release
+sequence_04,cam05,khong,khong,0,0,LBL,Hold,Cho sua xong nhan track 5 va xoa box ma track 90 trong sequence_04 roi Release
